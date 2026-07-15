@@ -1,7 +1,7 @@
 package com.example.project.veiwModel
 
 import androidx.lifecycle.ViewModel
-import com.example.project.Film
+import com.example.project.model.Film
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
