@@ -1,20 +1,37 @@
 package com.example.project.veiwModel
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.project.data.FilmRepository
 import com.example.project.model.Film
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
-class filmsveiwModel : ViewModel() {
-    private val _Films = MutableStateFlow<List<Film>>(emptyList())
-    val Films: StateFlow<List<Film>> = _Films.asStateFlow()
 
-    fun addFilm(Film: Film) {
-        _Films.value = Films.value + Film
+class filmviewModel(private val repository: FilmRepository) : ViewModel() {
+    val Film: StateFlow<List<Film>> = repository.observeAll().
+    stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    fun observeFilm(id: Long): Flow<Film?> = repository.observeById(id)
+    fun addFilm(name: String, date: String, grade: String, description: String, colorIndex: Any) {
+        viewModelScope.launch {
+            repository.add(Film(name = name, date = date, grade = grade, description = description, colorIndex = colorIndex as Int))
+        }
+    }
+
+    fun updateFilm(id: Long, name: String, date: String, grade: String, description: String, colorIndex: Any) {
+        viewModelScope.launch {
+            repository.update(Film(id = id, name = name, date = date, grade = grade, description = description, colorIndex = colorIndex as Int))
+        }
     }
 
     fun removeFilm(Film: Film) {
-        _Films.value = Films.value - Film
+        viewModelScope.launch {
+            repository.delete(Film)
+        }
     }
+
 }

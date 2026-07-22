@@ -50,13 +50,14 @@ fun FakeNavigationDemo() {
 
     when (screen) {
         "list" -> Column(modifier = Modifier.padding(52.dp)) {
-            FilmCard("ПД", "11:00-14:00")
+            FilmCard(
+                "Пираты карибского моря", "5 апреля", grade = "10 из 10", colorIndex=2)
             Button(onClick = {screen = "details"}) {
                 Text(text = "Поробнее")
             }
         }
         "details" -> Column(modifier = Modifier.padding(52.dp)) {
-            Text("Здесь будет более подробная информация о событии")
+            Text("Здесь будет более подробная информация о фильме")
             Button(onClick = { screen = "list" }) {
                 Text(text = "Назад")
             }
